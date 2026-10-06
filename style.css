@@ -175,7 +175,7 @@ main[id] {
   font-weight: 600;
   position: relative;
   padding: 0.25rem 0.1rem;
-  transition: color 0.25s ease;
+  transition: color 0.32s ease;
 }
 
 .menu-link::after {
@@ -188,7 +188,7 @@ main[id] {
   border-radius: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s ease;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   background: linear-gradient(90deg, var(--accent), var(--accent-strong));
 }
 
@@ -200,6 +200,10 @@ main[id] {
 .menu-link:hover::after,
 .menu-link:focus-visible::after {
   transform: scaleX(1);
+}
+
+.menu-link:not(:hover)::after {
+  transform-origin: right;
 }
 
 .icon-link {
@@ -534,7 +538,6 @@ main[id] {
     transform 0.28s ease,
     border-color 0.28s ease,
     box-shadow 0.28s ease;
-  will-change: transform;
 }
 
 .project-card::before {
@@ -559,6 +562,7 @@ main[id] {
   transform: translateY(-4px);
   border-color: rgba(168, 85, 247, 0.42);
   box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+  will-change: transform;
 }
 
 .project-header {
@@ -782,6 +786,11 @@ main[id] {
 }
 
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.has-reveal-animations .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition:
@@ -789,7 +798,7 @@ main[id] {
     transform 0.7s ease;
 }
 
-.reveal.is-visible {
+.has-reveal-animations .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -864,9 +873,11 @@ main[id] {
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
     transition:
       max-height 0.28s ease,
-      opacity 0.2s ease;
+      opacity 0.2s ease,
+      visibility 0s linear 0.28s;
   }
 
   .menu li {
@@ -879,6 +890,8 @@ main[id] {
     max-height: 440px;
     opacity: 1;
     pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .menu-social {

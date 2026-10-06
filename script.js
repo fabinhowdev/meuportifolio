@@ -161,7 +161,6 @@ const translations = {
 
 const menuButton = document.getElementById("menu-mobile");
 const menu = document.getElementById("menu");
-const nav = document.querySelector(".nav");
 const menuLinks = [...document.querySelectorAll(".menu-link")];
 const languageToggle = document.getElementById("language-toggle");
 const metaDescription = document.getElementById("meta-description");
@@ -172,6 +171,14 @@ const projectCountElement = document.getElementById("projects-count");
 const yearElement = document.getElementById("ano-atual");
 const revealElements = [...document.querySelectorAll(".reveal")];
 const projectCards = [...document.querySelectorAll(".project-card")];
+const translatableElements = [...document.querySelectorAll("[data-i18n]")];
+const placeholderElements = [
+  ...document.querySelectorAll("[data-i18n-placeholder]"),
+];
+const altTextElements = [...document.querySelectorAll("[data-i18n-alt]")];
+const ariaLabelElements = [
+  ...document.querySelectorAll("[data-i18n-aria-label]"),
+];
 const prefersReducedMotion =
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const supportsHover = window.matchMedia?.("(hover: hover)").matches ?? true;
@@ -240,28 +247,28 @@ function applyLanguage(language) {
     metaDescription.setAttribute("content", dictionary.metaDescription);
   }
 
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
+  translatableElements.forEach((element) => {
     const key = element.dataset.i18n;
     if (hasTranslation(dictionary, key)) {
       element.textContent = dictionary[key];
     }
   });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+  placeholderElements.forEach((element) => {
     const key = element.dataset.i18nPlaceholder;
     if (hasTranslation(dictionary, key)) {
       element.setAttribute("placeholder", dictionary[key]);
     }
   });
 
-  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+  altTextElements.forEach((element) => {
     const key = element.dataset.i18nAlt;
     if (hasTranslation(dictionary, key)) {
       element.setAttribute("alt", dictionary[key]);
     }
   });
 
-  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+  ariaLabelElements.forEach((element) => {
     const key = element.dataset.i18nAriaLabel;
     if (hasTranslation(dictionary, key)) {
       element.setAttribute("aria-label", dictionary[key]);
@@ -307,6 +314,7 @@ function initializeMenuInteractions() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isMenuExpanded()) {
       closeMenu();
+      menuButton.focus();
     }
   });
 
@@ -327,13 +335,17 @@ function initializeMenuInteractions() {
     closeMenu();
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-      closeMenu();
-    }
-  });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 900 && isMenuExpanded()) {
+        closeMenu();
+      }
+    },
+    { passive: true },
+  );
 
-  if (nav && menu.contains(document.activeElement)) {
+  if (menu.contains(document.activeElement)) {
     closeMenu();
   }
 }
@@ -388,6 +400,8 @@ function initializeRevealAnimation() {
     return;
   }
 
+  document.documentElement.classList.add("has-reveal-animations");
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -412,21 +426,26 @@ function initializeProjectCardHighlight() {
 
   projectCards.forEach((card) => {
     let frameId = null;
+    let pointerClientX = 0;
+    let pointerClientY = 0;
 
     card.addEventListener(
       "pointermove",
       (event) => {
-        const rect = card.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
+        pointerClientX = event.clientX;
+        pointerClientY = event.clientY;
 
-        if (frameId) {
-          cancelAnimationFrame(frameId);
+        if (frameId !== null) {
+          return;
         }
 
         frameId = requestAnimationFrame(() => {
-          card.style.setProperty("--mouse-x", `${x}px`);
-          card.style.setProperty("--mouse-y", `${y}px`);
+          const cardBounds = card.getBoundingClientRect();
+          const pointerX = pointerClientX - cardBounds.left;
+          const pointerY = pointerClientY - cardBounds.top;
+
+          card.style.setProperty("--mouse-x", `${pointerX}px`);
+          card.style.setProperty("--mouse-y", `${pointerY}px`);
           frameId = null;
         });
       },
@@ -434,7 +453,7 @@ function initializeProjectCardHighlight() {
     );
 
     card.addEventListener("pointerleave", () => {
-      if (frameId) {
+      if (frameId !== null) {
         cancelAnimationFrame(frameId);
         frameId = null;
       }
