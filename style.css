@@ -411,6 +411,7 @@ main[id] {
   position: relative;
   justify-self: center;
   width: min(430px, 86vw);
+  aspect-ratio: 1;
 }
 
 .photo-ring {
@@ -428,9 +429,10 @@ main[id] {
 
 .hero-photo {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   border-radius: 999px;
   object-fit: cover;
+  object-position: center 38%;
   border: 2px solid rgba(255, 255, 255, 0.16);
   box-shadow: var(--shadow);
   position: relative;
@@ -605,6 +607,8 @@ main[id] {
 }
 
 .project-image-wrap {
+  display: block;
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 1rem;
@@ -613,7 +617,7 @@ main[id] {
 
 .project-image {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
