@@ -17,6 +17,7 @@ const translations = {
     "menu.certificate": "Certificado",
     "menu.contact": "Contato",
     "hero.kicker": "Portfólio",
+    "hero.availability": "Disponível para oportunidades",
     "hero.role": "Desenvolvedor Full-Stack",
     "hero.text":
       "Construo experiências digitais modernas com foco em performance, clareza visual e código organizado. Estou em evolução contínua para transformar ideias em projetos profissionais.",
@@ -29,11 +30,11 @@ const translations = {
     "about.kicker": "Sobre mim",
     "about.title": "Quem sou eu no código e no dia a dia",
     "about.p1":
-      "Sou estudante de Engenharia de Software e desenvolvedor em formação, com foco em aplicações web funcionais e interfaces que valorizam a experiência do usuário.",
+      "Sou estudante de Engenharia de Software e desenvolvedor Full Stack em formação, apaixonado por tecnologia e pela criação de soluções digitais que resolvem problemas reais.",
     "about.p2":
-      "Tenho conhecimento em HTML, CSS e JavaScript, aplicando boas práticas de semântica, responsividade, versionamento com Git e organização de componentes.",
+      "Tenho conhecimentos em HTML, CSS, JavaScript, Python e Node.js, além de experiência prática no desenvolvimento de interfaces responsivas, APIs, integração com bancos de dados e sistemas web completos.",
     "about.p3":
-      "Meu objetivo é evoluir para projetos cada vez mais robustos, com código limpo, boa arquitetura e impacto real para pessoas e negócios.",
+      "Meu objetivo é conquistar minha primeira oportunidade na área de tecnologia, contribuir com projetos reais e evoluir profissionalmente como desenvolvedor Full Stack.",
     "skills.kicker": "Conhecimento",
     "skills.title": "Habilidades em destaque",
     "projects.kicker": "Portfólio",
@@ -79,6 +80,7 @@ const translations = {
     "footer.rights": "Fábio Nascimento. Todos os direitos reservados.",
     "footer.tagline": "Transformando ideias em códigos.",
     contactWhatsAppMessage: "Olá, me chamo {name}. {message}",
+    contactFormStatus: "Abrindo o WhatsApp com sua mensagem...",
   },
   en: {
     pageTitle: "Portfolio | Fábio Luiz",
@@ -95,6 +97,7 @@ const translations = {
     "menu.certificate": "Certificate",
     "menu.contact": "Contact",
     "hero.kicker": "Portfolio",
+    "hero.availability": "Available for opportunities",
     "hero.role": "Full-Stack Developer",
     "hero.text":
       "I build modern digital experiences focused on performance, visual clarity, and organized code. I am constantly improving to turn ideas into professional projects.",
@@ -156,6 +159,7 @@ const translations = {
     "footer.rights": "Fábio Nascimento. All rights reserved.",
     "footer.tagline": "Turning ideas into code.",
     contactWhatsAppMessage: "Hi, my name is {name}. {message}",
+    contactFormStatus: "Opening WhatsApp with your message...",
   },
 };
 
@@ -167,6 +171,7 @@ const metaDescription = document.getElementById("meta-description");
 const form = document.getElementById("formulario");
 const nameInput = document.getElementById("nome");
 const messageInput = document.getElementById("mensagem");
+const formStatus = document.getElementById("form-status");
 const projectCountElement = document.getElementById("projects-count");
 const yearElement = document.getElementById("ano-atual");
 const revealElements = [...document.querySelectorAll(".reveal")];
@@ -386,8 +391,41 @@ function initializeContactForm() {
       .replace("{message}", mensagem);
     const url = `https://wa.me/${telefone}?text=${encodeURIComponent(texto)}`;
 
+    if (formStatus) {
+      formStatus.textContent = translations[currentLanguage].contactFormStatus;
+    }
     window.open(url, "_blank", "noopener,noreferrer");
   });
+}
+
+function initializeActiveNavigation() {
+  const sections = menuLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter((section) => section instanceof HTMLElement);
+
+  if (!sections.length || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visibleSection) {
+        return;
+      }
+
+      menuLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === `#${visibleSection.target.id}`;
+        link.toggleAttribute("aria-current", isCurrent);
+      });
+    },
+    { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.5] },
+  );
+
+  sections.forEach((section) => observer.observe(section));
 }
 
 function initializeRevealAnimation() {
@@ -487,6 +525,7 @@ function init() {
   initializeMenuInteractions();
   initializeLanguageToggle();
   initializeContactForm();
+  initializeActiveNavigation();
   initializeRevealAnimation();
   initializeProjectCardHighlight();
 }

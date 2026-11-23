@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="bg-orb orb-left" aria-hidden="true"></div>
     <div class="bg-orb orb-right" aria-hidden="true"></div>
@@ -121,9 +122,12 @@
       </nav>
     </header>
 
-    <main id="inicio" class="hero section container reveal">
+    <main id="inicio" class="hero section container reveal" tabindex="-1">
       <div class="hero-copy">
         <p class="kicker" data-i18n="hero.kicker">Portfólio</p>
+        <p class="availability" data-i18n="hero.availability">
+          Disponível para oportunidades
+        </p>
         <h1>
           Fábio Luiz <span data-i18n="hero.role">Desenvolvedor Full-Stack</span>
         </h1>
@@ -164,7 +168,7 @@
       <div class="hero-photo-wrap">
         <div class="photo-ring" aria-hidden="true"></div>
         <img
-          src="./img/Foto Fabio.JPEG"
+          src="./img/Foto1x1.jpeg"
           alt="Foto de Fábio Luiz"
           data-i18n-alt="hero.photoAlt"
           class="hero-photo"
@@ -176,6 +180,7 @@
       </div>
     </main>
 
+    <div id="conteudo-principal">
     <section id="sobre" class="section container reveal">
       <div class="section-head">
         <p class="kicker" data-i18n="about.kicker">Sobre mim</p>
@@ -183,18 +188,13 @@
       </div>
       <article class="about-card">
         <p data-i18n="about.p1">
-          Sou estudante de Engenharia de Software e desenvolvedor em formação,
-          com foco em aplicações web funcionais e interfaces que valorizam a
-          experiência do usuário.
+          Sou estudante de Engenharia de Software e desenvolvedor Full Stack em formação, apaixonado por tecnologia e pela criação de soluções digitais que resolvem problemas reais.
         </p>
         <p data-i18n="about.p2">
-          Tenho conhecimento em HTML, CSS e JavaScript, aplicando boas práticas
-          de semântica, responsividade, versionamento com Git e organização de
-          componentes.
+          Tenho conhecimentos em HTML, CSS, JavaScript, Python e Node.js, além de experiência prática no desenvolvimento de interfaces responsivas, APIs, integração com bancos de dados e sistemas web completos.
         </p>
         <p data-i18n="about.p3">
-          Meu objetivo é evoluir para projetos cada vez mais robustos, com
-          código limpo, boa arquitetura e impacto real para pessoas e negócios.
+          Meu objetivo é conquistar minha primeira oportunidade na área de tecnologia, contribuir com projetos reais e evoluir profissionalmente como desenvolvedor Full Stack.
         </p>
       </article>
     </section>
@@ -237,16 +237,6 @@
         </article>
         <article class="skill-card">
           <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-            alt="React"
-            width="52"
-            height="52"
-            loading="lazy"
-          />
-          <h3>React</h3>
-        </article>
-        <article class="skill-card">
-          <img
             src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
             alt="Node.js"
             width="52"
@@ -264,16 +254,6 @@
             loading="lazy"
           />
           <h3>Git</h3>
-        </article>
-        <article class="skill-card">
-          <img
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-            alt="MySQL"
-            width="52"
-            height="52"
-            loading="lazy"
-          />
-          <h3>MySQL</h3>
         </article>
         <article class="skill-card">
           <img
@@ -316,7 +296,7 @@
             class="project-image-wrap"
           >
             <img
-              src="./img/projeto2.png"
+              src="./img/img_projetos/projeto2.png"
               alt="Preview do projeto Linktree para a agência LKZ Mídia"
               data-i18n-alt="projects.project1.alt"
               class="project-image"
@@ -360,7 +340,7 @@
             class="project-image-wrap"
           >
             <img
-              src="./img/projeto3.png"
+              src="./img/img_projetos/projeto3.png"
               alt="Preview do site institucional da academia Raiz Jiu-Jitsu"
               data-i18n-alt="projects.project2.alt"
               class="project-image"
@@ -407,7 +387,7 @@
             class="project-image-wrap"
           >
             <img
-              src="./img/projeto4.png"
+              src="./img/img_projetos/projeto4.png"
               alt="Preview do projeto Site da Agência FL Sites"
               data-i18n-alt="projects.project4.alt"
               class="project-image"
@@ -439,7 +419,7 @@
       </div>
       <article class="certificate-card">
         <img
-          src="./img/Certificado-front.jpg"
+          src="./img/img_projetos/Certificado-front.jpg"
           alt="Certificado de conclusão da formação Front-end na Udemy"
           data-i18n-alt="certificate.alt"
           class="certificate-image"
@@ -542,9 +522,11 @@
           >
             Enviar no WhatsApp
           </button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
+    </div>
 
     <footer class="footer">
       <p>
